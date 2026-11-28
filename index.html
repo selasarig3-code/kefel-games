@@ -14,7 +14,13 @@
   .wrap { width:min(100% - 40px, 1080px); margin:auto; }
 
   header { position:relative; overflow:hidden; padding:34px 0 28px; background:linear-gradient(135deg,#e9e7e0,#dcdad2); border-bottom:1px solid var(--line); }
-  .deco { position:absolute; inset-inline-end:24px; top:18px; font-size:5.5rem; font-weight:800; color:#fff; opacity:.75; line-height:1; letter-spacing:-4px; text-shadow:0 4px 14px #514b4140; pointer-events:none; direction:ltr; }
+  header { min-height:260px; }
+  .deco { position:absolute; left:28px; top:78px; width:230px; height:auto; pointer-events:none; z-index:0; filter:drop-shadow(0 6px 10px #514b4166); }
+  .deco path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .deco .shadow path { stroke:#9e988d; stroke-width:14; }
+  .deco .arms path { stroke:#fff; stroke-width:10; }
+  .deco .flames path { fill:#e6bd69; stroke:#d9ae58; stroke-width:1; }
+  .top, h1, .lead { z-index:1; }
   .top { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; position:relative; }
   .brand { font-size:clamp(1.6rem,4vw,2.4rem); font-weight:800; color:var(--brown); line-height:1.2; }
   .tag { background:#fffaf3; border:1px solid var(--tan); border-radius:999px; padding:6px 13px; color:var(--muted); font-size:.9rem; }
@@ -40,14 +46,15 @@
 
   footer { text-align:center; padding:22px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); }
 
-  @media (max-width:899px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .deco { font-size:4rem; } }
+  @media (max-width:899px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .deco { width:180px; top:84px; } h1, .lead { max-width:72%; } }
   @media (max-width:520px) {
     .wrap { width:calc(100% - 32px); }
-    header { padding:20px 0 22px; }
+    header { padding:20px 0 22px; min-height:0; }
     .top { display:block; }
     .tag { display:inline-block; margin-top:12px; font-size:.82rem; }
-    .deco { font-size:2.8rem; top:auto; bottom:12px; inset-inline-end:12px; }
-    h1 { margin:24px 0 8px; }
+    .deco { width:110px; top:auto; bottom:14px; left:10px; }
+    h1 { margin:24px 0 8px; max-width:100%; }
+    .lead { max-width:62%; }
     main { padding:20px 0 38px; }
     .grid { grid-template-columns:1fr; gap:13px; }
     .game { padding:16px; border-radius:18px; }
@@ -57,7 +64,29 @@
 </head>
 <body>
 <header>
-  <div class="deco" aria-hidden="true">7×8</div>
+  <svg class="deco" viewBox="0 0 300 200" aria-hidden="true">
+    <g class="shadow">
+      <path d="M150 182V40"/>
+      <path d="M150 140C122 140 108 124 108 100V78 M150 140C178 140 192 124 192 100V78 M150 140C108 140 84 124 84 100V78 M150 140C192 140 216 124 216 100V78 M150 140C94 140 60 124 60 100V78 M150 140C206 140 240 124 240 100V78 M150 140C80 140 36 124 36 100V78 M150 140C220 140 264 124 264 100V78"/>
+      <path d="M100 182H200 M118 182L150 162L182 182"/>
+    </g>
+    <g class="arms">
+      <path d="M150 182V40"/>
+      <path d="M150 140C122 140 108 124 108 100V78 M150 140C178 140 192 124 192 100V78 M150 140C108 140 84 124 84 100V78 M150 140C192 140 216 124 216 100V78 M150 140C94 140 60 124 60 100V78 M150 140C206 140 240 124 240 100V78 M150 140C80 140 36 124 36 100V78 M150 140C220 140 264 124 264 100V78"/>
+      <path d="M100 182H200 M118 182L150 162L182 182"/>
+    </g>
+    <g class="flames">
+      <path d="M150 8C140 20 143 30 150 33C157 30 160 20 150 8Z"/>
+      <path d="M36 52C28 61 30 69 36 71C42 69 44 61 36 52Z"/>
+      <path d="M60 52C52 61 54 69 60 71C66 69 68 61 60 52Z"/>
+      <path d="M84 52C76 61 78 69 84 71C90 69 92 61 84 52Z"/>
+      <path d="M108 52C100 61 102 69 108 71C114 69 116 61 108 52Z"/>
+      <path d="M192 52C184 61 186 69 192 71C198 69 200 61 192 52Z"/>
+      <path d="M216 52C208 61 210 69 216 71C222 69 224 61 216 52Z"/>
+      <path d="M240 52C232 61 234 69 240 71C246 69 248 61 240 52Z"/>
+      <path d="M264 52C256 61 258 69 264 71C270 69 272 61 264 52Z"/>
+    </g>
+  </svg>
   <div class="wrap">
     <div class="top">
       <div class="brand">עולם משחקי הכפל ✖️</div>

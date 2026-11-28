@@ -1,155 +1,178 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e9e7e0">
-<title>עולם משחקי הכפל</title>
-<meta name="description" content="אוסף משחקים לתרגול לוח הכפל">
-<style>
-  :root { --bg:#eeede8; --paper:#ffffff; --brown:#654832; --dark:#3e2b20; --tan:#dedbd2; --muted:#71695f; --line:#e2dfd7; }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin:0; background:var(--bg); color:var(--dark); font-family:Arial,"Noto Sans Hebrew",sans-serif; line-height:1.6; }
-  .wrap { width:min(100% - 40px, 1080px); margin:auto; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e8">
+  <title>עולם המשחקים של עינב 🩶</title>
+  <style>
+    :root{--cream:#eeede8;--paper:#ffffff;--brown:#654832;--dark:#3e2b20;--tan:#dedbd2;--muted:#71695f;--line:#e2dfd7}
+    *{box-sizing:border-box}
+    body{margin:0;background:#eeede8;color:var(--dark);font-family:Arial,"Noto Sans Hebrew",sans-serif;line-height:1.6;position:relative}
+    .bg-words{position:fixed;inset:0;z-index:0;pointer-events:none;display:grid;grid-template-columns:repeat(3,1fr);align-content:space-around;justify-items:center;gap:38px 12px;overflow:hidden;transform:rotate(-10deg) scale(1.12);color:#514d47;opacity:.38;font-size:9px;letter-spacing:1.5px;white-space:nowrap}
+    header,main,footer{position:relative;z-index:1}
+    .menorah{position:absolute;z-index:3;left:22px;top:20px;width:270px;height:205px;opacity:1;filter:drop-shadow(0 0 8px #3f3a33) drop-shadow(0 7px 12px #514b4199)}
+    .menorah path,.menorah line{stroke:#e8e2d9;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .menorah .white{stroke:#fff;stroke-width:11}
+    .menorah .flame{fill:#e6bd69;stroke:#d9ae58;stroke-width:1}
+    @media(max-width:650px){.menorah{width:150px;height:116px;left:6px;top:82px;opacity:1}h1{max-width:75%}}
+    header{position:relative;padding:28px 20px 18px;background:linear-gradient(135deg,#e9e7e0,#dcdad2);border-bottom:1px solid var(--line);overflow:hidden;min-height:230px}
+    .wrap{max-width:1080px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:var(--brown);line-height:1.2}.brand-name{font-size:1.65em;color:var(--dark);display:inline-block}.tag{background:#fffaf3;border:1px solid var(--tan);border-radius:999px;padding:6px 13px;color:var(--muted);font-size:.9rem}
+    h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:32px 0 10px;color:var(--brown)}.lead{font-size:1.1rem;color:var(--muted);max-width:650px;margin:0}
+    main{padding:30px 20px 60px}.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 24px}
+    .search{flex:1;min-width:220px}input{width:100%;padding:14px 16px;border:1px solid var(--tan);border-radius:14px;background:var(--paper);font:inherit;color:var(--dark);outline:none}
+    input:focus{border-color:var(--brown);box-shadow:0 0 0 3px #65483218}.count{color:var(--muted);font-size:.95rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+    .game{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 5px 18px #6548320b;display:flex;flex-direction:column;gap:9px}
+    .game-art{height:112px;border-radius:16px;background:linear-gradient(135deg,#f3e6d6,#fff8ed);display:grid;place-items:center;font-size:2.8rem}
+    .game h2{color:var(--brown);font-size:1.2rem;margin:3px 0}.game p{color:var(--muted);margin:0;flex:1}
+    .play{display:inline-block;text-decoration:none;background:var(--brown);color:white;padding:10px 16px;border-radius:12px;text-align:center;font-weight:700;margin-top:8px}
+    .play:hover{background:var(--dark)}.empty{grid-column:1/-1;text-align:center;background:var(--paper);border:1px dashed #cdb79f;border-radius:22px;padding:42px 20px}
+    .empty .emoji{font-size:2.8rem}.empty h2{color:var(--brown);margin:8px 0}.empty p{color:var(--muted);margin:0 auto;max-width:460px}
+    .note{margin-top:28px;padding:18px 20px;border-radius:16px;background:#efe4d6;color:#604832}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}a{color:var(--brown)}
+    @media(max-width:520px){header{padding-top:20px}.top{align-items:flex-start}main{padding-inline:15px}}
 
-  header { position:relative; overflow:hidden; padding:34px 0 28px; background:linear-gradient(135deg,#e9e7e0,#dcdad2); border-bottom:1px solid var(--line); }
-  header { min-height:260px; }
-  .deco { position:absolute; left:28px; top:78px; width:230px; height:auto; pointer-events:none; z-index:0; filter:drop-shadow(0 6px 10px #514b4166); }
-  .deco path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
-  .deco .shadow path { stroke:#9e988d; stroke-width:14; }
-  .deco .arms path { stroke:#fff; stroke-width:10; }
-  .deco .flames path { fill:#e6bd69; stroke:#d9ae58; stroke-width:1; }
-  .top, h1, .lead { z-index:1; }
-  .top { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; position:relative; }
-  .brand { font-size:clamp(1.6rem,4vw,2.4rem); font-weight:800; color:var(--brown); line-height:1.2; }
-  .tag { background:#fffaf3; border:1px solid var(--tan); border-radius:999px; padding:6px 13px; color:var(--muted); font-size:.9rem; }
-  h1 { font-size:clamp(1.8rem,5vw,3.2rem); line-height:1.15; margin:30px 0 10px; color:var(--brown); position:relative; }
-  .lead { font-size:1.1rem; color:var(--muted); max-width:650px; margin:0; position:relative; }
-
-  main { padding:32px 0 56px; }
-  .tools { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:0 0 24px; }
-  .search { flex:1; min-width:220px; }
-  input { width:100%; min-height:48px; padding:12px 16px; border:1px solid var(--tan); border-radius:14px; background:var(--paper); font:inherit; font-size:16px; color:var(--dark); outline:none; }
-  input:focus { border-color:var(--brown); box-shadow:0 0 0 3px #65483218; }
-  .count { color:var(--muted); font-size:.95rem; }
-
-  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
-  .game { background:rgba(255,255,255,.94); border:1px solid var(--line); border-radius:22px; padding:20px; box-shadow:0 5px 18px #6548320b; display:flex; flex-direction:column; gap:9px; min-width:0; }
-  .game-art { height:112px; border-radius:16px; background:linear-gradient(135deg,#f3e6d6,#fff8ed); display:grid; place-items:center; font-size:2.8rem; }
-  .game h2 { color:var(--brown); font-size:1.2rem; margin:3px 0; }
-  .game p { color:var(--muted); margin:0; flex:1; }
-  .play { min-height:44px; display:flex; align-items:center; justify-content:center; text-decoration:none; background:var(--brown); color:#fff; padding:10px 16px; border-radius:12px; font-weight:700; margin-top:8px; }
-  .play:hover, .play:focus-visible { background:var(--dark); }
-  .empty { grid-column:1/-1; text-align:center; background:var(--paper); border:1px dashed #cdb79f; border-radius:22px; padding:42px 20px; color:var(--muted); }
-  .empty .emoji { font-size:2.8rem; }
-
-  footer { text-align:center; padding:22px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); }
-
-  @media (max-width:899px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .deco { width:180px; top:84px; } h1, .lead { max-width:72%; } }
-  @media (max-width:520px) {
-    .wrap { width:calc(100% - 32px); }
-    header { padding:20px 0 22px; min-height:0; }
-    .top { display:block; }
-    .tag { display:inline-block; margin-top:12px; font-size:.82rem; }
-    .deco { width:110px; top:auto; bottom:14px; left:10px; }
-    h1 { margin:24px 0 8px; max-width:100%; }
-    .lead { max-width:62%; }
-    main { padding:20px 0 38px; }
-    .grid { grid-template-columns:1fr; gap:13px; }
-    .game { padding:16px; border-radius:18px; }
-    .game-art { height:90px; }
-  }
-</style>
+    /* התאמה משופרת למחשב, לטאבלט ולנייד */
+    html{ -webkit-text-size-adjust:100%; }
+    body{ min-width:0; }
+    .wrap{ width:min(100% - 40px,1080px); }
+    .grid{ grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+    .game{ min-width:0; }
+    .play{ min-height:44px; display:flex; align-items:center; justify-content:center; }
+    input{ min-height:48px; font-size:16px; }
+    @media (min-width:900px){
+      header{padding-block:34px 28px; min-height:245px}
+      main{padding-top:36px}
+      .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    }
+    @media (min-width:521px) and (max-width:899px){
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .menorah{width:190px;height:auto;left:12px;top:62px}
+      h1{max-width:78%}
+    }
+    @media (max-width:520px){
+      .wrap{width:calc(100% - 28px)}
+      header{padding:18px 14px 22px;min-height:0}
+      .top{display:block;padding-top:4px}
+      .brand{font-size:clamp(1.35rem,6vw,1.8rem);max-width:100%;padding-inline-end:0}
+      .brand-name{font-size:1.35em}
+      .tag{display:inline-block;margin-top:12px;font-size:.82rem}
+      .menorah{width:104px;height:auto;left:5px;top:104px}
+      h1{font-size:clamp(1.65rem,7vw,2.1rem);max-width:100%;margin:28px 0 8px}
+      .lead{font-size:1rem;max-width:100%}
+      main{padding:20px 0 38px}
+      .tools{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 18px}
+      .search{min-width:0;width:100%}
+      .count{font-size:.88rem}
+      .grid{grid-template-columns:1fr;gap:13px}
+      .game{padding:16px;border-radius:18px}
+      .game-art{height:90px}
+      .note{padding:14px;margin-top:20px}
+      footer{padding:18px 12px}
+    }
+    @media (max-width:360px){
+      .menorah{width:84px;top:112px}
+      .brand{font-size:1.25rem}
+      h1{font-size:1.55rem}
+    }
+  </style>
 </head>
 <body>
-<header>
-  <svg class="deco" viewBox="0 0 300 200" aria-hidden="true">
-    <g class="shadow">
-      <path d="M150 182V40"/>
-      <path d="M150 140C122 140 108 124 108 100V78 M150 140C178 140 192 124 192 100V78 M150 140C108 140 84 124 84 100V78 M150 140C192 140 216 124 216 100V78 M150 140C94 140 60 124 60 100V78 M150 140C206 140 240 124 240 100V78 M150 140C80 140 36 124 36 100V78 M150 140C220 140 264 124 264 100V78"/>
-      <path d="M100 182H200 M118 182L150 162L182 182"/>
-    </g>
-    <g class="arms">
-      <path d="M150 182V40"/>
-      <path d="M150 140C122 140 108 124 108 100V78 M150 140C178 140 192 124 192 100V78 M150 140C108 140 84 124 84 100V78 M150 140C192 140 216 124 216 100V78 M150 140C94 140 60 124 60 100V78 M150 140C206 140 240 124 240 100V78 M150 140C80 140 36 124 36 100V78 M150 140C220 140 264 124 264 100V78"/>
-      <path d="M100 182H200 M118 182L150 162L182 182"/>
-    </g>
-    <g class="flames">
-      <path d="M150 8C140 20 143 30 150 33C157 30 160 20 150 8Z"/>
-      <path d="M36 52C28 61 30 69 36 71C42 69 44 61 36 52Z"/>
-      <path d="M60 52C52 61 54 69 60 71C66 69 68 61 60 52Z"/>
-      <path d="M84 52C76 61 78 69 84 71C90 69 92 61 84 52Z"/>
-      <path d="M108 52C100 61 102 69 108 71C114 69 116 61 108 52Z"/>
-      <path d="M192 52C184 61 186 69 192 71C198 69 200 61 192 52Z"/>
-      <path d="M216 52C208 61 210 69 216 71C222 69 224 61 216 52Z"/>
-      <path d="M240 52C232 61 234 69 240 71C246 69 248 61 240 52Z"/>
-      <path d="M264 52C256 61 258 69 264 71C270 69 272 61 264 52Z"/>
-    </g>
-  </svg>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand">עולם משחקי הכפל ✖️</div>
-      <div class="tag">כל משחקי הכפל במקום אחד</div>
+  <div class="bg-words" aria-hidden="true">
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+    <span>עולם המשחקים של עינב · עולם המשחקים של עינב · עולם המשחקים של עינב</span>
+  </div>
+  <header>
+    <svg class="menorah" viewBox="0 0 300 190" role="img" aria-label="חנוכייה לבנה עם שמונה נרות ושמש">
+      <g fill="none" stroke="#9e988d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M150 160V104 M150 130C125 130 105 113 105 88 M150 130C175 130 195 113 195 88 M150 130C100 130 72 112 72 88 M150 130C200 130 228 112 228 88 M150 130C83 130 48 110 48 88 M150 130C217 130 252 110 252 88 M150 130C116 130 88 108 88 88 M150 130C184 130 212 108 212 88 M150 160V35 M105 88V64 M195 88V64 M72 88V64 M228 88V64 M48 88V64 M252 88V64 M88 88V64 M212 88V64 M150 35V18 M45 160H255 M60 160V148H240V160"/>
+      </g>
+      <g class="white">
+        <path d="M150 160V104 M150 130C125 130 105 113 105 88 M150 130C175 130 195 113 195 88 M150 130C100 130 72 112 72 88 M150 130C200 130 228 112 228 88 M150 130C83 130 48 110 48 88 M150 130C217 130 252 110 252 88 M150 130C116 130 88 108 88 88 M150 130C184 130 212 108 212 88 M150 160V35 M105 88V64 M195 88V64 M72 88V64 M228 88V64 M48 88V64 M252 88V64 M88 88V64 M212 88V64 M150 35V18 M45 160H255 M60 160V148H240V160"/>
+      </g>
+      <g class="flame">
+        <path d="M150 5C139 17 144 25 150 27C156 25 161 17 150 5Z"/>
+        <path d="M105 51C96 61 100 67 105 69C110 67 114 61 105 51Z"/>
+        <path d="M195 51C186 61 190 67 195 69C200 67 204 61 195 51Z"/>
+        <path d="M72 51C63 61 67 67 72 69C77 67 81 61 72 51Z"/>
+        <path d="M228 51C219 61 223 67 228 69C233 67 237 61 228 51Z"/>
+        <path d="M48 51C39 61 43 67 48 69C53 67 57 61 48 51Z"/>
+        <path d="M252 51C243 61 247 67 252 69C257 67 261 61 252 51Z"/>
+        <path d="M88 51C79 61 83 67 88 69C93 67 97 61 88 51Z"/>
+        <path d="M212 51C203 61 207 67 212 69C217 67 221 61 212 51Z"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">עולם המשחקים של <span class="brand-name">עינב</span> 🩶</div>
+        <div class="tag">משחקים יצירתיים במקום אחד</div>
+      </div>
+      <h1>מוצאים משחק חדש לשחק בו!</h1>
+      <p class="lead">אוסף משחקים שנוצרו על ידי תלמידים ויוצרים צעירים. בוחרים משחק, נכנסים ונהנים.</p>
     </div>
-    <h1>מוצאים משחק ומתרגלים כפל!</h1>
-    <p class="lead">בוחרים משחק, לוחצים "למשחק" ונהנים.</p>
-  </div>
-</header>
-
-<main class="wrap">
-  <div class="tools">
-    <div class="search"><input id="search" type="search" placeholder="🔎 חיפוש משחק..." aria-label="חיפוש משחקים"></div>
-    <div class="count" id="count" aria-live="polite"></div>
-  </div>
-  <section class="grid" id="games" aria-label="רשימת משחקים"></section>
-</main>
-
-<footer>כל המשחקים נפתחים בלשונית חדשה</footer>
-
-<script>
-  const games = [
-    { title: "חץ וקשת לוח הכפל", description: "קולעים למטרה עם התשובה הנכונה.", url: "https://kefel-game1.tiiny.site/", emoji: "🏹" },
-    { title: "כפר הדרדסים", description: "הרפתקת לוח הכפל בכפר הדרדסים.", url: "https://sites.google.com/view/dardasit4/full-page-embed", emoji: "🍄" },
-    { title: "קו נקודה קו", description: "כופלים ומגלים חיות.", url: "https://deft-truffle-186ff1.netlify.app/", emoji: "🐾" },
-    { title: "Multiplication Adventure", description: "הרפתקת כפל.", url: "https://sites.google.com/view/hallamulla178/full-page-embed", emoji: "🗺️" },
-    { title: "נחש הכפל", description: "משחק נחש בנושא כפל.", url: "https://kefelsnake.netlify.app", emoji: "🐍" },
-    { title: "Math Quest Haifa", description: "מסע במתמטיקה.", url: "https://sites.google.com/view/math-quest-haifa/%D7%91%D7%99%D7%AA", emoji: "🧭" },
-    { title: "משחק ב-Gemini", description: "משחק כפל שנבנה ב-Gemini.", url: "https://share.gemini.google/bvILyGKDmktz", emoji: "✨" },
-    { title: "אגדת ממלכת הכפל", description: "הצילו את ממלכת הכפל מהדרקון האפל!", url: "https://cozy-moxie-637f34.netlify.app", emoji: "🐉" },
-    { title: "קרפדה", description: "משחק כפל.", url: "https://sites.google.com/view/karpada/full-page-embed", emoji: "🐸" },
-    { title: "אלבום הכפל שלי", description: "פעילות צביעה וכפל.", url: "https://sites.google.com/view/coloring-math-album", emoji: "🎨" }
-  ];
-
-  const search = document.getElementById("search");
-  const grid = document.getElementById("games");
-  const count = document.getElementById("count");
-
-  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-
-  function render() {
-    const term = search.value.trim().toLocaleLowerCase("he");
-    const matches = games.filter(g => (g.title + " " + g.description).toLocaleLowerCase("he").includes(term));
-    count.textContent = matches.length + " מתוך " + games.length + " משחקים";
-    grid.replaceChildren();
-    if (!matches.length) {
-      const empty = el("div", "empty");
-      empty.append(el("div", "emoji", "🔎"), el("p", "", "לא מצאנו משחק כזה. נסו מילה אחרת."));
-      grid.append(empty);
-      return;
+  </header>
+  <main class="wrap">
+    <div class="tools">
+      <div class="search">
+        <input id="search" type="search" placeholder="🔎 חיפוש משחק..." aria-label="חיפוש משחקים">
+      </div>
+      <div class="count" id="count" aria-live="polite">עדיין אין משחקים ברשימה</div>
+    </div>
+    <section class="grid" id="games" aria-label="רשימת משחקים">
+      <div class="empty">
+        <div class="emoji" aria-hidden="true">🎮 ✨</div>
+        <h2>המשחקים הראשונים בדרך!</h2>
+        <p>כאן יופיעו משחקים אחרי שנבדוק שהם מתאימים ובטוחים. בקרוב אפשר יהיה לחפש ולגלות משחקים חדשים.</p>
+      </div>
+    </section>
+    <div class="note"><strong>חשוב לנו לשמור על כולם:</strong> כל קישור למשחק ייבדק על ידי מבוגר לפני שיופיע באתר. לא משתפים כאן פרטים אישיים.</div>
+  </main>
+  <footer>נבנה באהבה 🤍 · עולם המשחקים של עינב</footer>
+  <script>
+    const games = [
+      {title:"משחק 1 – כפל",description:"משחק לתרגול לוח הכפל.",url:"https://kefel-game1.tiiny.site/",emoji:"🔢"},
+      {title:"משחק 2",description:"משחק מתוך אוסף המשחקים.",url:"https://sites.google.com/view/dardasit4/full-page-embed",emoji:"🎲"},
+      {title:"משחק 3",description:"משחק מתוך אוסף המשחקים.",url:"https://deft-truffle-186ff1.netlify.app/",emoji:"🧩"},
+      {title:"משחק 4",description:"משחק מתוך אוסף המשחקים.",url:"https://sites.google.com/view/hallamulla178/full-page-embed",emoji:"🌟"},
+      {title:"נחש הכפל",description:"משחק נחש בנושא כפל.",url:"https://kefelsnake.netlify.app",emoji:"🐍"},
+      {title:"משחק 6 – מסע במתמטיקה",description:"משחק מתמטי מתוך אוסף המשחקים.",url:"https://sites.google.com/view/math-quest-haifa/%D7%91%D7%99%D7%AA",emoji:"🧠"},
+      {title:"משחק 7",description:"משחק מתוך אוסף המשחקים.",url:"https://share.gemini.google/bvILyGKDmktz",emoji:"✨"},
+      {title:"משחק 8",description:"משחק מתוך אוסף המשחקים.",url:"https://cozy-moxie-637f34.netlify.app",emoji:"🎨"},
+      {title:"משחק 9",description:"משחק מתוך אוסף המשחקים.",url:"https://sites.google.com/view/karpada/full-page-embed",emoji:"🧸"},
+      {title:"אלבום צביעה ומתמטיקה",description:"פעילות צביעה ומתמטיקה.",url:"https://sites.google.com/view/coloring-math-album",emoji:"🖍️"}
+    ];
+    const search = document.getElementById('search');
+    const grid = document.getElementById('games');
+    const count = document.getElementById('count');
+    function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function safeUrl(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:'#';}catch{return '#';}}
+    function render(){
+      const term=search.value.trim().toLocaleLowerCase('he');
+      const matches=games.filter(game=>(game.title+' '+game.description).toLocaleLowerCase('he').includes(term));
+      count.textContent=matches.length+' מתוך '+games.length+' משחקים';
+      if(!matches.length){grid.innerHTML='<div class="empty"><div class="emoji">🔎</div><h2>לא מצאנו משחק כזה</h2><p>נסו מילת חיפוש אחרת.</p></div>';return;}
+      grid.innerHTML=matches.map(game=>'<article class="game"><div class="game-art" aria-hidden="true">'+game.emoji+'</div><h2>'+escapeHtml(game.title)+'</h2><p>'+escapeHtml(game.description)+'</p><a class="play" href="'+safeUrl(game.url)+'" target="_blank" rel="noopener noreferrer">למשחק ←</a></article>').join('');
     }
-    for (const g of matches) {
-      const card = el("article", "game");
-      const art = el("div", "game-art", g.emoji); art.setAttribute("aria-hidden", "true");
-      const play = el("a", "play", "למשחק ←");
-      play.href = g.url; play.target = "_blank"; play.rel = "noopener noreferrer";
-      card.append(art, el("h2", "", g.title), el("p", "", g.description), play);
-      grid.append(card);
-    }
-  }
-
-  search.addEventListener("input", render);
-  render();
-</script>
+    search.addEventListener('input',render);
+    render();
+  </script>
 </body>
 </html>
